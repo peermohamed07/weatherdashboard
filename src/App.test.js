@@ -1,8 +1,18 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+beforeEach(() => {
+  global.fetch = jest.fn(() => new Promise(() => {}));
+});
+
+afterEach(() => {
+  jest.restoreAllMocks();
+});
+
+test('renders weather dashboard search controls', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(screen.getByRole('heading', { name: /weather dashboard/i })).toBeInTheDocument();
+  expect(screen.getByLabelText(/search location/i)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /searching/i })).toBeInTheDocument();
 });
